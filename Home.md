@@ -28,4 +28,6 @@ openssl rsa -in testssl.key.org -out testssl.key
 然后输入密码，这个密码就是上文中在创建私钥的时候输入的密码。
 ```
 * step.4 生成root证书(默认是SHA-1加密的，Chrome16年后已对SHA-1证书标记为“无效HTTPS”)
-
+```
+openssl x509 -req -days 365 -in testssl.csr -signkey testssl.key -out testssl.crt
+```
