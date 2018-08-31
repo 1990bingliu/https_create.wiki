@@ -8,12 +8,12 @@
 * step.0 进入目录`d:\test_ssl`
 * step.1 创建私钥
 ```
-openssl genrsa -des3 -out testssl.key 1024
+openssl genrsa -des3 -out server.key 1024
 ```
 输入密码后，再次重复输入确认密码。记住此密码，后面会用到。
 * step.2 创建csr
 ```
-openssl req -new -key testssl.key -out testssl.csr
+openssl req -new -key server.key -out server.csr
 ```
 ```
 提示出错：Unable to load config info from /usr/local/ssl/openssl.cnf 则在安装目录下找到share\openssl.cnf文件，在cmd中，输入 `set OPENSSL_CONF=C:\openssl-win\share\openssl.cnf` ，重新再输入生成csr证书指令.
@@ -22,12 +22,34 @@ openssl req -new -key testssl.key -out testssl.csr
 * step.3 去除密码
 ```
 在加载SSL支持的Nginx并使用上述私钥时除去必须的口令，否则会在启动nginx的时候需要输入密码。
-复制testssl.key并重命名为testssl.key.org。
+复制server.key并重命名为server.key.org。
 在命令行中执行如下命令以去除口令：
-openssl rsa -in testssl.key.org -out testssl.key
+openssl rsa -in server.key.org -out server.key
 然后输入密码，这个密码就是上文中在创建私钥的时候输入的密码。
 ```
 * step.4 生成root证书(默认是SHA-1加密的，Chrome16年后已对SHA-1证书标记为“无效HTTPS”)
 ```
-openssl x509 -req -days 365 -in testssl.csr -signkey testssl.key -out testssl.crt
+openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
+```
+
+* step.5 修改nginx conf
+```
+server {
+    listen       443 ssl;
+    server_name  localhost;
+
+    ssl_certificate      d://test_ssl//server.crt;  # 这个是证书的crt文件所在目录
+    ssl_certificate_key  d://test_ssl//server.key;  # 这个是证书key文件所在目录
+
+    ssl_session_cache    shared:SSL:1m;
+    ssl_session_timeout  5m;
+
+    ssl_ciphers  HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers  on;
+
+    location / {
+      root   html;                  # 这个是指定一个项目所在目录
+      index  index.html index.htm;  # 这个是指定首页的文件名
+    }
+}
 ```
