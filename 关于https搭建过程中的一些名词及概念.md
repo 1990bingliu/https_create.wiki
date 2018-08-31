@@ -4,9 +4,9 @@ PKI（Public Key Infrastructure ） 即"公钥基础设施"
 * root CAs 和intermediates CAs 、end-user CA
 根证书签发中间证书，中间证书签发终端用户证书（在https中为server证书）
 * CA
-CA是数字证书管理机构（权威的、公任的机构）
+C(Certificate Authority)A是数字证书管理机构（权威的、公任的机构）
 * SSL证书
-SSL证书是数子证书的一种，CA签发SSL证书
+SSL(Secure Sockets Layer)证书是数子证书的一种，CA签发SSL证书
 * 自签证书
 自己充当CA机构，签发SSL证书为自签证书
 * *.key文件
@@ -15,7 +15,7 @@ SSL证书是数子证书的一种，CA签发SSL证书
 
 # 关于证书、单向验证、双向验证
 证书（无客户端服务端之分）保存着ip信息、证书过期时间、证书所有者地址信息等。
-* 单向验证(https)
+* 单向验证
 ```
 　1、客户端保存着服务端的证书并信任该证书即可
 　2、https一般是单向认证，这样可以让绝大部分人都可以访问你的站点。
