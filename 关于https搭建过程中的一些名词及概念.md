@@ -1,4 +1,4 @@
-# openssl生成的 *.key,*csr,*.crt都是什么，有什么用？
+# openssl生成的\*.key,\*.csr,\*.crt都是什么，有什么用？
 * PKI
 PKI（Public Key Infrastructure ） 即"公钥基础设施"
 * root CAs 和intermediates CAs 、end-user CA
