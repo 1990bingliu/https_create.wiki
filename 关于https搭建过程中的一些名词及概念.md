@@ -12,6 +12,9 @@ SSL(Secure Sockets Layer)证书是数子证书的一种，CA签发SSL证书
 * *.key文件
 一般是openssl创建的私密或公密
 *  *.csr文件
+csr(Certificate Signing Request)证书签名请求，用于向CA申请签名证书。csr的包含私钥信息，csr需要根据*.key文件生成的。
+* *.crt文件
+由CA签发的证书文件，输入csr+CA证书，输出crt（即end-used SSL证书或intermediates SSL证书）。如无CA证书签发的，则为自签ROOT证书
 
 # 关于证书、单向验证、双向验证
 证书（无客户端服务端之分）保存着ip信息、证书过期时间、证书所有者地址信息等。
