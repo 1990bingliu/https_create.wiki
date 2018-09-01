@@ -22,3 +22,4 @@ OpenSSL创建带SAN扩展的证书并进行CA自签重新生成域名包含在SA
 2. 网站的主机名与证书的主题名称不相符。
 3. 证书没有使用者备用名称。
 4. 证书过期了。
+[解决措施](https://jingyan.baidu.com/article/636f38bb64f3c0d6b9461046.html)
