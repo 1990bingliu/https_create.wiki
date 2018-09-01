@@ -10,7 +10,7 @@
 ```
 openssl genrsa -des3 -out server.key 2048
 ```
-输入密码后，再次重复输入确认密码。记住此密码，后面会用到。
+输入密码后，再次重复输入确认密码。记住此密码，后面会用到。（注意：[-des3]指定后，该server.key文件将加密存放，当需要使用该密钥，则需要输入密码方可使用。如需要明文存放该密钥（可用计事本直接打开查看），省略该选项即可。）
 * step.2 创建csr
 ```
 openssl req -new -key server.key -out server.csr
@@ -54,4 +54,5 @@ server {
 }
 ```
 
+# SHA-256证书创建
 openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout ca.key -out ca.crt
