@@ -20,10 +20,7 @@ openssl req -new -key server.key -sha256 -out server.csr
 ```
 注意Common Name <eg.YOUR name> []:localhost，需要与配置的服务器名ServerName一至，`否则启动apache或nginx时会报错`，其它可随意或不填写
 
-```
-openssl req -text -noout -in server.csr
-```
-查看csr文件
+``` openssl req -text -noout -in server.csr ```查看csr文件
 
 * step.3 去除密码
 ```
@@ -37,7 +34,7 @@ openssl rsa -in server.key.org -out server.key
 ```
 openssl x509 -req -days 365 -in server.csr -signkey server.key -sha256 -out server.crt
 ```
-
+``` openssl x509 -text -noout -in ustack.crt``` 查看crt文件
 * step.5 修改nginx conf
 ```
 server {
