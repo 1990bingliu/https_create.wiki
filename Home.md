@@ -9,7 +9,8 @@
 2. 配置openssl.cnf文件(如需要实现配置包多个域名的CSR，则该配置为必须的)
 *. 修改openssl.cnf
 ```
-# dir目录为CA证的管理存放目录，该目录必须存在，且目录下应有：certs目录，crl目录，newcerts目录，private目录，及index.txt文件，serial文件（内容为00）
+# dir目录为CA证的管理存放目录，该目录必须存在，且目录下应有：certs目录，crl目录，newcerts目录，private目录，
+# 及index.txt文件，serial文件（内容为00）
 [ CA_default ]
 dir= D:/CA	 Where everything is kept
 certs		= $dir/certs		# Where the issued certs are kept
