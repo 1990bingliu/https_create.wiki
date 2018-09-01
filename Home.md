@@ -13,12 +13,18 @@ openssl genrsa -des3 -out server.key 2048
 输入密码后，再次重复输入确认密码。记住此密码，后面会用到。（注意：[-des3]指定后，该server.key文件将加密存放，当需要使用该密钥，则需要输入密码方可使用。如需要明文存放该密钥（可用计事本直接打开查看），省略该选项即可。）
 * step.2 创建csr
 ```
-openssl req -new -key server.key -out server.csr
+openssl req -new -key server.key -sha256 -out server.csr
 ```
 ```
 提示出错：Unable to load config info from /usr/local/ssl/openssl.cnf 则在安装目录下找到share\openssl.cnf文件，在cmd中，输入 `set OPENSSL_CONF=C:\openssl-win\share\openssl.cnf` ，重新再输入生成csr证书指令.
 ```
 注意Common Name <eg.YOUR name> []:localhost，需要与配置的服务器名ServerName一至，`否则启动apache或nginx时会报错`，其它可随意或不填写
+
+```
+openssl req -text -noout -in server.csr
+```
+查看csr文件
+
 * step.3 去除密码
 ```
 在加载SSL支持的Nginx并使用上述私钥时除去必须的口令，否则会在启动nginx的时候需要输入密码。
