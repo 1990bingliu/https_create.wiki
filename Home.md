@@ -54,6 +54,7 @@ DNS.1 = abc.example.com
 DNS.2 = dfe.example.org
 DNS.3 = ex.abcexpale.net
 ```
+
 * 创建CA证书管理目录
 ```
 [root@localhost]#mkdir -p CA/{certs,crl,newcerts,private}
@@ -98,16 +99,26 @@ openssl x509 -req -days 365 -in ca.csr -signkey ca.key -sha256 -out ca.crt
 
 4. 创建服务端SSL证书(带“使用者备用名称”的证书，即签署带有 SAN 扩展)
 * step.1 创建server.key
+```
+openssl genrsa -out server.key 2048
+```
 
 * step.2 创建多域名的server.csr文件
-
+```
+openssl req -new -key server.key -out server.csr
+```
 
 * step.3 创建server.crt,使用自签CA根证书签署带SAN扩展的SSL证书
 ```
 openssl ca -in server.csr -md sha256 -out server.crt -cert ca.crt -keyfile ca.key -extensions v3_req
 ```
 
-* step.5 修改nginx conf
+* 注意这里有坑
+** 创建csr文件时，信息必须写全
+** common name 视乎必须为域名格式，ip格式有的浏览器不承认
+** csr的信息需要与ca的证书信息相匹配（如地区、企业等，如需要设置成不匹配，则[链接](https://blog.csdn.net/dotalee/article/details/78041691)）
+
+4. 修改nginx conf
 ```
 server {
     listen       443 ssl;
