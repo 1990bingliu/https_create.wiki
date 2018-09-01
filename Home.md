@@ -113,11 +113,12 @@ openssl req -new -key server.key -out server.csr
 ```
 openssl ca -in server.csr -md sha256 -out server.crt -cert ca.crt -keyfile ca.key -extensions v3_req
 ```
+输入两次y后，即可
 
 * 注意这里有坑
-** 创建csr文件时，信息必须写全
-** common name 视乎必须为域名格式，ip格式有的浏览器不承认
-** csr的信息需要与ca的证书信息相匹配（如地区、企业等，如需要设置成不匹配，则[链接](https://blog.csdn.net/dotalee/article/details/78041691)）
+ ** 创建csr文件时，信息必须写全
+ ** common name 视乎必须为域名格式，ip格式有的浏览器不承认
+ ** csr的信息需要与ca的证书信息相匹配（如地区、企业等，如需要设置成不匹配，则[链接](https://blog.csdn.net/dotalee/article/details/78041691)）
 
 4. 修改nginx conf
 ```
