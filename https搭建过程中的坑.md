@@ -5,5 +5,11 @@
 * 问题原因：
 * 解决办法
 ## Certificate - Subject Alternative Name missing
-* 问题原因:
-* 解决办法：
+* 问题原因:Google
+```
+Chrome在4月24日发布的Chrome58做了SSL安全相关的变动，58之前版本Chrome 支持检查SSL证书对域名生效的“通用名称”字段。从Chrome 58开始，只通过校验SAN属性验证证书的有效性， 此更改只会影响私有PKI和其他未遵循规范的软件。如果您发现任何网站返回错误“NET :: ERR_CERT_COMMON_NAME_INVALID”，可能是由于证书不正确使用SAN。 这对联想内部已经签发的SSL证书会造成一定的影响。
+```
+* 解决办法：OpenSSL创建带SAN扩展的证书并进行CA自签
+```
+重新生成域名包含在SAN扩展中的CSR（证书申请文件）并提交申请，收到新签发的证书后重新导入应用使用。可参考附件操作手册进行生成包含SAN扩展的CSR。
+```
