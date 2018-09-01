@@ -1,4 +1,6 @@
 # Windown 下Nginx配置https服务器
+使用 OpenSSL 制作一个包含 SAN（Subject Alternative Name）的，加密方式为sha256的证书
+[参考](https://my.oschina.net/jsan/blog/643653) 
  1. 安装OpenSSL
 * step.1 下载安装
 [Download OpenSSL](http://gnuwin32.sourceforge.net/packages/openssl.htm)，安装到`C:\openssl-win`
@@ -94,6 +96,17 @@ openssl x509 -req -days 365 -in ca.csr -signkey ca.key -sha256 -out ca.crt
 ```
 ``` openssl x509 -text -noout -in ca.crt``` 查看crt文件
 
+4. 创建服务端SSL证书(带“使用者备用名称”的证书，即签署带有 SAN 扩展)
+* step.1 创建server.key
+
+* step.2 创建多域名的server.csr文件
+
+
+* step.3 创建server.crt,使用自签CA根证书签署带SAN扩展的SSL证书
+```
+openssl ca -in server.csr -md sha256 -out server.crt -cert ca.crt -keyfile ca.key -extensions v3_req
+```
+
 * step.5 修改nginx conf
 ```
 server {
@@ -116,7 +129,7 @@ server {
 }
 ```
 
-openssl ca -in server.csr -md sha256 -out server.crt -cert ca.crt -keyfile ca.key -extensions v3_req
+
 
 # SHA-256证书创建
 openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout ca.key -out ca.crt
