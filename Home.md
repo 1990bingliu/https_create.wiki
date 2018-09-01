@@ -8,7 +8,7 @@
 * step.0 进入目录`d:\test_ssl`
 * step.1 创建私钥
 ```
-openssl genrsa -des3 -out server.key 1024
+openssl genrsa -des3 -out server.key 2048
 ```
 输入密码后，再次重复输入确认密码。记住此密码，后面会用到。
 * step.2 创建csr
@@ -53,3 +53,5 @@ server {
     }
 }
 ```
+
+openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout ca.key -out ca.crt
