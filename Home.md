@@ -111,7 +111,7 @@ openssl req -new -key server.key -out server.csr
 
 * step.3 创建server.crt,使用自签CA根证书签署带SAN扩展的SSL证书
 ```
-openssl ca -in server.csr -md sha256 -out server.crt -cert ca.crt -keyfile ca.key -extensions v3_req
+openssl ca -in server.csr -md sha256 -out server.crt -cert ca.crt -keyfile ca.key -extensions v3_req -config "/etc/ssl/openssl.cnf"
 ```
 输入两次y后，即可
 
