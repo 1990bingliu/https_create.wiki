@@ -54,6 +54,9 @@ subjectAltName = @alt_names
 DNS.1 = abc.example.com
 DNS.2 = dfe.example.org
 DNS.3 = ex.abcexpale.net
+DNS.4 = *.example.com
+IP.1 = 192.168.8.222
+IP.2 = 192.168.8.111
 ```
 
 * 创建CA证书管理目录
